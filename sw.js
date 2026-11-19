@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cashflow-v5-0-0';
+const CACHE_NAME = 'cashflow-v5-0-3';
 const ASSETS = [
   './',
   './index.html',
