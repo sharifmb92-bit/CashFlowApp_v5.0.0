@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes, viewport-fit=cover">
     <title>CashFlowApp_v 5.0.0 | medbasha</title>
     
     <link rel="manifest" href="./manifest.json">
@@ -24,6 +24,8 @@
             --yellow: #f1c40f; --dark-blue: #34495e; --cyan: #00d2d3;
             --subtext: #95a5a6; --accent-sec: #00d2d3; --accent-pri: #2ecc71;
         }
+
+        html { width: 100%; max-width: 100%; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; overflow-x: hidden; overflow-x: clip; }
 
         body.theme-dark { 
             --bg: #1a1a1a; --card: #262626; --text: #f0f0f0; --border-color: #333; 
@@ -67,7 +69,20 @@
 
         * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
         input, select { -webkit-user-select: auto; user-select: auto; }
-        body { font-family: 'Segoe UI', -apple-system, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 12px; overflow-x: hidden; transition: background-color 0.3s, color 0.3s; font-size: 16px; line-height: 1.5; }
+        body { 
+            font-family: 'Segoe UI', -apple-system, sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            width: 100%;
+            max-width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: 0; 
+            padding: 12px calc(12px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px)); 
+            transition: background-color 0.3s, color 0.3s; 
+            font-size: 16px; 
+            line-height: 1.5; 
+        }
         
         .dashboard { background: var(--card); padding: 12px 15px 18px 15px; border-radius: 15px; text-align: center; margin-bottom: 12px; border-bottom: 4px solid var(--green); cursor: pointer; transition: 0.3s ease; position: relative; }
         .dashboard-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; width: 100%; }
@@ -133,7 +148,7 @@
         input#monto.error { border-bottom-color: var(--red); animation: shake 0.3s; }
         @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
-        .full-screen { position: fixed; top: 0; left: 100%; width: 100%; height: 100%; background: var(--bg); transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 100; padding: 20px; box-sizing: border-box; overflow-y: auto; }
+        .full-screen { position: fixed; top: 0; left: 100%; width: 100%; height: 100%; background: var(--bg); transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 100; padding: 20px calc(20px + env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px)); box-sizing: border-box; overflow-y: auto; }
         .full-screen.active { left: 0; }
         .header-alt { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; gap: 8px; }
         .header-alt-actions { display: flex; align-items: center; gap: 8px; }
@@ -141,14 +156,13 @@
         .btn-back:active { transform: scale(0.92); background: rgba(150,150,150,0.15); }
         .btn-undo-header { background: var(--dark-blue); border: 1px solid var(--blue); color: white; padding: 8px 12px; border-radius: 10px; font-size: 0.85em; font-weight: bold; cursor: pointer; }
 
-        .btn-cafe-header { background: #d35400; border: 1px solid var(--orange); color: white; padding: 8px 12px; border-radius: 10px; font-size: 1.1em; cursor: pointer; transition: 0.2s; }
-        .btn-cafe-header:active { transform: scale(0.92); }
-
-        .card-invitar-cafe { display: none; background: linear-gradient(135deg, #2c1e16, #3d2b1f); border: 2px solid var(--orange); border-radius: 14px; padding: 16px; margin-bottom: 15px; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,0.3); animation: fadeIn 0.3s ease; }
+        .cafe-discreet-wrap { margin-top: 28px; padding-top: 12px; border-top: 1px dashed var(--border-color); text-align: center; }
+        .btn-cafe-discreet { background: transparent; border: none; color: var(--subtext); font-size: 0.78em; opacity: 0.75; cursor: pointer; padding: 6px 10px; }
+        .card-invitar-cafe { display: none; background: var(--card); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; margin-top: 8px; text-align: center; }
         .card-invitar-cafe.open { display: block; }
-        .btn-link-donacion { display: block; width: 100%; color: white; text-decoration: none; font-weight: bold; padding: 12px 15px; border-radius: 10px; margin-top: 8px; font-size: 0.9em; box-shadow: 0 4px 10px rgba(0,0,0,0.2); box-sizing: border-box; }
+        .btn-link-donacion { display: block; width: 100%; color: white; text-decoration: none; font-weight: bold; padding: 10px 14px; border-radius: 8px; margin-top: 8px; font-size: 0.85em; box-sizing: border-box; }
         .btn-paypal { background: #0070ba; }
-        .btn-revolut { background: #000000; border: 1px solid #444; }
+        .btn-revolut { background: #1f2937; border: 1px solid #4b5563; }
 
         .google-auth-card { background: var(--card); border: 1px solid var(--blue); border-radius: 12px; padding: 14px; margin-top: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
         .btn-google-login { width: 100%; background: #ffffff; color: #1f1f1f; border: 1px solid #dadce0; padding: 12px 16px; border-radius: 10px; font-weight: bold; font-size: 0.95em; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-top: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.15); transition: 0.2s; }
@@ -205,7 +219,7 @@
         .theme-btn { padding: 12px 8px; border-radius: 10px; border: 2px solid var(--border-color); font-size: 0.85em; font-weight: bold; text-align: center; cursor: pointer; transition: 0.2s; }
         .theme-btn.active { border-color: var(--green); transform: scale(1.02); }
 
-        .nav-container-rect { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--bg); padding: 10px 8px 20px 8px; z-index: 90; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; transition: background-color 0.3s; }
+        .nav-container-rect { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--bg); padding: 10px calc(8px + env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px)); z-index: 90; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; transition: background-color 0.3s; }
         .btn-rect-lg { background: var(--card); border: 1px solid var(--border-color); color: var(--text); padding: 14px 4px; border-radius: 12px; font-size: 0.78em; font-weight: bold; text-align: center; display: flex; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); outline: none; transition: 0.2s; cursor: pointer; }
         .btn-rect-lg:active { opacity: 0.8; transform: scale(0.97); }
         .btn-rect-config { border-bottom: 3px solid var(--grey); }
@@ -224,8 +238,17 @@
         .btn-modal-entendido { width: 100%; background: var(--green); color: black; border: none; padding: 14px; border-radius: 10px; font-weight: bold; font-size: 1.05em; margin-top: 15px; cursor: pointer; }
         body.theme-light .btn-modal-entendido { color: #ffffff; }
 
+        .toast-msg { position: fixed; bottom: 85px; left: 50%; transform: translateX(-50%); background: var(--card); color: var(--text); border: 1px solid var(--green); padding: 10px 18px; border-radius: 20px; font-size: 0.85em; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.4); z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.3s; text-align: center; max-width: 90%; }
+        .toast-msg.show { opacity: 1; }
+
         .sello-official { margin-top: 22px; padding: 6px 0 95px 0; font-size: 0.68em; color: var(--subtext); opacity: 0.65; display: flex; align-items: center; justify-content: center; gap: 5px; font-weight: bold; letter-spacing: 1px; user-select: none; }
         .sello-hexagono { width: 14px; height: 14px; background: var(--border-color); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); display: flex; align-items: center; justify-content: center; font-size: 0.55em; color: var(--text); font-weight: bold; }
+
+        @media (orientation: landscape) {
+            .grid { grid-template-columns: 1fr 1fr 1fr 1fr; }
+            .dashboard { padding: 10px 15px; }
+            .balance { font-size: 2em; }
+        }
     </style>
 </head>
 <body class="theme-dark">
@@ -353,7 +376,7 @@
     <!-- PANTALLA NÓMINA Y CONTROL FINANCIERO -->
     <div id="pantalla-nomina" class="full-screen">
         <div class="header-alt">
-            <div style="font-weight: bold; color: var(--blue); font-size: 0.95em;" data-i18n="title_payroll">CONTROL DE NÓMINA</div>
+            <div style="font-weight: bold; color: var(--blue); font-size: 0.95em;" id="nomina-titulo-txt" data-i18n="title_payroll">CONTROL DE NÓMINA</div>
             <div class="header-alt-actions">
                 <button class="btn-back" onclick="cerrarPantallas()" title="Salir" aria-label="Salir">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -427,7 +450,7 @@
     <!-- PANTALLA GASTOS APLAZADOS -->
     <div id="pantalla-aplazados" class="full-screen">
         <div class="header-alt">
-            <div style="font-weight: bold; color: var(--purple);" data-i18n="nav_installments">GASTOS APLAZADOS</div>
+            <div style="font-weight: bold; color: var(--purple);" id="aplazados-titulo-txt" data-i18n="nav_installments">GASTOS APLAZADOS</div>
             <div class="header-alt-actions">
                 <button class="btn-back" onclick="cerrarPantallas()" title="Salir" aria-label="Salir">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -556,33 +579,31 @@
     <!-- PANTALLA CONFIGURACIÓN -->
     <div id="pantalla-config" class="full-screen">
         <div class="header-alt">
-            <div style="font-weight: bold; color: var(--orange); font-size: 0.95em;" data-i18n="title_settings">PRESUPUESTO Y AJUSTES</div>
+            <div style="font-weight: bold; color: var(--orange); font-size: 0.95em;" id="config-titulo-txt" data-i18n="title_settings">PRESUPUESTO Y AJUSTES</div>
             <div class="header-alt-actions">
-                <button class="btn-cafe-header" onclick="toggleTarjetaCafe()" title="Invitar a un café">☕</button>
                 <button class="btn-undo-header" style="background: var(--purple); border-color: var(--purple);" onclick="abrirTutorial()" data-i18n="btn_guide">❓ AYUDA</button>
                 <button class="btn-back" onclick="cerrarPantallas()" title="Salir" aria-label="Salir">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                 </button>
             </div>
         </div>
-
-        <div class="card-invitar-cafe" id="card-cafe">
-            <div style="font-size: 1.5em; margin-bottom: 5px;">☕ ¡Invítame a un Café!</div>
-            <p style="font-size: 0.85em; color: #f0f0f0; margin: 0 0 10px 0; line-height: 1.4;">
-                Si esta aplicación te ayuda a mantener tus finanzas al día y valoras el trabajo desarrollado, puedes invitarme a un café voluntario. ¡Muchas gracias por tu apoyo!
-            </p>
-            <a href="https://paypal.me/Sherrif86" target="_blank" class="btn-link-donacion btn-paypal">
-                💙 Invitar vía PayPal (@Sherrif86)
-            </a>
-            <a href="https://revolut.me/sharifmb" target="_blank" class="btn-link-donacion btn-revolut">
-                🖤 Invitar vía Revolut (@sharifmb)
-            </a>
-        </div>
         
-        <label style="font-size: 0.75em; color: var(--subtext); font-weight: bold;" data-i18n="lbl_limit_amount">CANTIDAD LÍMITE ASIGNADA (€)</label>
+        <label style="font-size: 0.75em; color: var(--subtext); font-weight: bold;" id="lbl-limite-perfil" data-i18n="lbl_limit_amount">CANTIDAD LÍMITE ASIGNADA (€)</label>
         <input type="number" id="input-sueldo" class="config-input" placeholder="Ej: 500">
         
         <button class="btn-save" onclick="iniciarNuevoMes()" data-i18n="btn_reset_counter">🔄 REINICIAR CONTADOR ACUMULADO</button>
+
+        <!-- SELECTOR DE PERFIL INDEPENDIENTE (2 APPS EN 1) -->
+        <div style="margin-top: 25px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+            <b style="font-size: 0.85em; color: var(--subtext);">👤 CAMBIAR DE CUENTA (2 APPS INDEPENDIENTES)</b>
+            <div style="font-size: 0.78em; color: var(--subtext); margin-top: 4px; margin-bottom: 8px;">
+                Cada cuenta es totalmente independiente y nunca mezcla datos, límites ni colores con la otra.
+            </div>
+            <select id="selector-perfil-activo" class="config-input" onchange="cambiarPerfilCuenta(this.value)">
+                <option value="principal">👤 Perfil Principal (Personal)</option>
+                <option value="secundario">👨‍👩‍👧‍👦 Perfil Secundario (Familia)</option>
+            </select>
+        </div>
 
         <!-- AUTORRECUPERACIÓN CON CUENTA DE GOOGLE -->
         <div class="google-auth-card">
@@ -627,22 +648,11 @@
         </div>
 
         <div id="box-clave-familiar" style="margin-top: 25px; border-top: 1px solid var(--border-color); padding-top: 15px;">
-            <b style="font-size: 0.85em; color: var(--green);">🔗 VINCULAR DISPOSITIVOS / CLAVE FAMILIAR (ALTERNATIVA)</b>
+            <b style="font-size: 0.85em; color: var(--green);">🔗 VINCULAR DISPOSITIVOS / CLAVE (ALTERNATIVA)</b>
             <div style="font-size: 0.78em; color: var(--subtext); margin-top: 4px; margin-bottom: 8px;">
-                Si no usas cuenta de Google, introduce el mismo código en Móvil y PC para sincronizarlos entre sí.
+                Si no usas cuenta de Google, introduce el mismo código en Móvil y PC para sincronizar solo este perfil.
             </div>
-            <input type="text" id="input-sync-key" class="config-input" placeholder="Ej: mifamilia2026" onchange="guardarClaveVinculacion(this.value)">
-        </div>
-
-        <div style="margin-top: 25px; border-top: 1px solid var(--border-color); padding-top: 15px;">
-            <b style="font-size: 0.85em; color: var(--subtext);">👤 MI CUENTA Y PERFILES</b>
-            <div style="font-size: 0.78em; color: var(--subtext); margin-top: 4px; margin-bottom: 8px;">
-                Cada perfil mantiene sus datos y su color de tema independientes para no confundir cuentas.
-            </div>
-            <select id="selector-perfil-activo" class="config-input" onchange="cambiarPerfilCuenta(this.value)">
-                <option value="principal">👤 Perfil Principal (Personal)</option>
-                <option value="secundario">💼 Perfil Secundario (Trabajo / Casa)</option>
-            </select>
+            <input type="text" id="input-sync-key" class="config-input" placeholder="Ej: miclave2026" onchange="guardarClaveVinculacion(this.value)">
         </div>
 
         <div style="margin-top: 25px; border-top: 1px solid var(--border-color); padding-top: 15px;">
@@ -655,13 +665,29 @@
         </div>
 
         <div style="margin-top: 25px; border-top: 1px solid var(--border-color); padding-top: 15px;">
-            <b style="font-size: 0.85em; color: var(--subtext);" data-i18n="title_backup">COPIA DE SEGURIDAD DE TUS DATOS</b>
+            <b style="font-size: 0.85em; color: var(--subtext);" data-i18n="title_backup">COPIA DE SEGURIDAD DE ESTE PERFIL</b>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
                 <button class="btn-save" style="background: var(--blue); color: white; margin:0;" onclick="exportarBackup()" data-i18n="btn_export">📤 EXPORTAR</button>
                 <button class="btn-save" style="background: var(--orange); color: white; margin:0;" onclick="document.getElementById('file-input-backup').click()" data-i18n="btn_import">📥 IMPORTAR</button>
                 <input type="file" id="file-input-backup" accept=".json" style="display: none;" onchange="importarBackupArchivo(event)">
             </div>
         </div>
+
+        <div class="cafe-discreet-wrap">
+            <button class="btn-cafe-discreet" onclick="toggleTarjetaCafe()">☕ Apoyar el proyecto</button>
+            <div class="card-invitar-cafe" id="card-cafe">
+                <p style="font-size: 0.8em; color: var(--subtext); margin: 0 0 8px 0; line-height: 1.4;">
+                    Aportación voluntaria para el mantenimiento de la app:
+                </p>
+                <a href="https://paypal.me/Sherrif86" target="_blank" rel="noopener" class="btn-link-donacion btn-paypal">
+                    PayPal (@Sherrif86)
+                </a>
+                <a href="https://revolut.me/sharifmb" target="_blank" rel="noopener" class="btn-link-donacion btn-revolut">
+                    Revolut (@sharifmb)
+                </a>
+            </div>
+        </div>
+
         <div style="height: 110px;"></div>
     </div>
 
@@ -684,7 +710,7 @@
         <div class="modal-content">
             <div style="font-size: 1.8em; margin-bottom: 8px;">👋 ¡Bienvenido a CashFlowApp!</div>
             <p style="font-size: 0.9em; line-height: 1.5; color: var(--subtext);">
-                Controla tus finanzas al milímetro: registra tus gastos diarios, gestiona tu nómina, proyecta tu ahorro y mantén a raya tus compras aplazadas.
+                Controla tus finanzas al milímetro: registra tus gastos diarios, gestiona tu nómina, proyecta tu ahorro y mantén a raya tus compras aplazadas en dos cuentas totalmente separadas.
             </p>
             <div style="font-size: 0.82em; color: var(--text); text-align: left; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; margin-top: 10px;">
                 💡 <b>Consejo:</b> Conecta tu cuenta de Google en <b>⚙️ Ajustes</b> para que tus datos se recuperen automáticamente aunque cambies de teléfono o borres la caché. Puedes volver a ver esta guía pulsando el botón <b>?</b> arriba a la derecha.
@@ -692,6 +718,23 @@
             <button class="btn-modal-entendido" onclick="confirmarModalBienvenida()">¡Entendido!</button>
         </div>
     </div>
+
+    <!-- MODAL INTERNO DE CONFIRMACIÓN / AVISO -->
+    <div id="modal-app-confirm" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="border-color: var(--blue);">
+            <div id="modal-confirm-title" style="font-size: 1.25em; font-weight: bold; margin-bottom: 8px;">Confirmar acción</div>
+            <p id="modal-confirm-msg" style="font-size: 0.92em; line-height: 1.5; color: var(--subtext);"></p>
+            <div id="modal-confirm-input-box" style="display: none; margin-top: 10px;">
+                <input type="text" id="modal-confirm-input" class="config-input" placeholder="Escribe aquí...">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
+                <button id="modal-confirm-cancel" class="btn-save" style="background: var(--border-color); color: var(--text); margin: 0;">Cancelar</button>
+                <button id="modal-confirm-ok" class="btn-save" style="margin: 0;">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-msg" class="toast-msg"></div>
 
     <!-- BARRA DE NAVEGACIÓN -->
     <div class="nav-container-rect">
@@ -708,6 +751,53 @@
 
         if ('storage' in navigator && 'persist' in navigator.storage) {
             navigator.storage.persist().catch(() => {});
+        }
+
+        function mostrarToast(texto) {
+            const toast = document.getElementById('toast-msg');
+            if (!toast) return;
+            toast.innerText = texto;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+
+        function appConfirm(titulo, mensaje, soloAceptar = false) {
+            return new Promise((resolve) => {
+                const modal = document.getElementById('modal-app-confirm');
+                document.getElementById('modal-confirm-title').innerText = titulo;
+                document.getElementById('modal-confirm-msg').innerText = mensaje;
+                document.getElementById('modal-confirm-input-box').style.display = 'none';
+                const btnCancel = document.getElementById('modal-confirm-cancel');
+                const btnOk = document.getElementById('modal-confirm-ok');
+                btnCancel.style.display = soloAceptar ? 'none' : 'block';
+                btnCancel.parentElement.style.gridTemplateColumns = soloAceptar ? '1fr' : '1fr 1fr';
+                modal.style.display = 'flex';
+
+                btnOk.onclick = () => { modal.style.display = 'none'; resolve(true); };
+                btnCancel.onclick = () => { modal.style.display = 'none'; resolve(false); };
+            });
+        }
+
+        function appPrompt(titulo, mensaje, placeholder = "") {
+            return new Promise((resolve) => {
+                const modal = document.getElementById('modal-app-confirm');
+                document.getElementById('modal-confirm-title').innerText = titulo;
+                document.getElementById('modal-confirm-msg').innerText = mensaje;
+                const inputBox = document.getElementById('modal-confirm-input-box');
+                const inputEl = document.getElementById('modal-confirm-input');
+                inputBox.style.display = 'block';
+                inputEl.value = "";
+                inputEl.placeholder = placeholder;
+                const btnCancel = document.getElementById('modal-confirm-cancel');
+                const btnOk = document.getElementById('modal-confirm-ok');
+                btnCancel.style.display = 'block';
+                btnCancel.parentElement.style.gridTemplateColumns = '1fr 1fr';
+                modal.style.display = 'flex';
+                setTimeout(() => inputEl.focus(), 100);
+
+                btnOk.onclick = () => { modal.style.display = 'none'; resolve(inputEl.value); };
+                btnCancel.onclick = () => { modal.style.display = 'none'; resolve(null); };
+            });
         }
 
         // ==========================================
@@ -732,9 +822,14 @@
         let perfilActivoStr = "principal";
         let filtroCategoriaHistorial = null;
         let migrandoAGoogle = false;
+        let cambiandoPerfil = false;
 
         function temaPorDefectoPerfil(perfil) {
             return perfil === 'secundario' ? 'medium' : 'dark';
+        }
+
+        function nombreEtiquetaPerfil(perfil) {
+            return perfil === 'secundario' ? 'FAMILIA' : 'PERSONAL';
         }
 
         function iniciarFirebase() {
@@ -757,14 +852,16 @@
                             usuarioGoogle = user;
                             actualizarUIGoogleAuth(user);
                             actualizarBadgeCloud("☁️ Google", "var(--green)");
-                            if (!migrandoAGoogle) {
+                            if (!migrandoAGoogle && !cambiandoPerfil) {
                                 escucharSincronizacionCloud();
                             }
                         } else {
                             usuarioGoogle = null;
                             actualizarUIGoogleAuth(null);
                             actualizarBadgeCloud("☁️ On", "var(--green)");
-                            escucharSincronizacionCloud();
+                            if (!cambiandoPerfil) {
+                                escucharSincronizacionCloud();
+                            }
                         }
                     } else {
                         firebase.auth().signInAnonymously().catch((error) => {
@@ -793,7 +890,7 @@
                 infoBox.style.display = 'block';
                 infoBox.innerText = `✅ Conectado: ${user.email || user.displayName}`;
                 if (statusText) {
-                    statusText.innerText = "Autorrecuperación activa. Tus datos de ambos perfiles se restauran automáticamente en cualquier dispositivo con tu cuenta.";
+                    statusText.innerText = "Autorrecuperación activa. Tus datos de ambos perfiles se restauran por separado en cualquier dispositivo con tu cuenta.";
                 }
             } else {
                 btnSignIn.style.display = 'flex';
@@ -826,13 +923,14 @@
             } catch (error) {
                 migrandoAGoogle = false;
                 console.error("Error al iniciar sesión con Google:", error);
-                alert("No se pudo completar el inicio de sesión con Google: " + (error.message || "Verifica la conexión o los dominios autorizados en Firebase."));
+                await appConfirm("Aviso de Google", "No se pudo completar el inicio de sesión con Google: " + (error.message || "Verifica la conexión."), true);
             }
         }
 
         async function cerrarSesionGoogle() {
             vibrate();
-            if (!confirm("¿Desvincular tu cuenta de Google de este dispositivo? Tus datos seguirán a salvo en la nube.")) return;
+            const ok = await appConfirm("Desvincular Google", "¿Desvincular tu cuenta de Google de este dispositivo? Tus datos seguirán a salvo en la nube.");
+            if (!ok) return;
             try {
                 if (unsubscribeFirestore) {
                     unsubscribeFirestore();
@@ -857,20 +955,21 @@
                         const histLocal = (await getDB('historial_mb_' + p)) ?? [];
                         const aplLocal = (await getDB('aplazados_mb_' + p)) ?? [];
                         const fijosLocal = (await getDB('gastos_fijos_mb_' + p)) ?? [];
-                        const sueldoLocal = (await getDB('sueldo_mensual_mb_' + p)) ?? 0;
-                        const maxLocal = (await getDB('conf_sueldo_' + p)) ?? 0;
+                        const sueldoLocal = Number(await getDB('sueldo_mensual_mb_' + p)) || 0;
+                        const maxLocal = Number(await getDB('conf_sueldo_' + p)) || 0;
                         const temaLocal = (await getDB('theme_mb_' + p)) ?? temaPorDefectoPerfil(p);
 
                         if (histLocal.length > 0 || aplLocal.length > 0 || fijosLocal.length > 0 || sueldoLocal > 0 || maxLocal > 0) {
                             const nowTs = new Date().getTime();
                             await docRef.set(JSON.parse(JSON.stringify({
+                                perfilId: p,
                                 cantidadMax: maxLocal,
                                 historial: histLocal,
                                 aplazados: aplLocal,
                                 historialAplazados: (await getDB('historial_aplazados_mb_' + p)) ?? [],
                                 gastosFijos: fijosLocal,
                                 sueldoMensual: sueldoLocal,
-                                ahorroReserva: (await getDB('ahorro_reserva_mb_' + p)) ?? 0,
+                                ahorroReserva: Number(await getDB('ahorro_reserva_mb_' + p)) || 0,
                                 sobres: (await getDB('sobres_mb_' + p)) ?? { diario: 0, caprichos: 0, gasolina: 0, super: 0 },
                                 temaActual: temaLocal,
                                 ultimaActualizacion: nowTs
@@ -893,37 +992,41 @@
             }
         }
 
-        function obtenerDocRefCloud() {
+        function obtenerDocRefCloud(perfilForzado = null) {
             if (!dbFirestore) return null;
+            const pTarget = perfilForzado || perfilActivoStr;
             if (usuarioGoogle && !usuarioGoogle.isAnonymous) {
-                return dbFirestore.collection("cashflow_users").doc(usuarioGoogle.uid).collection("perfiles").doc(perfilActivoStr);
+                return dbFirestore.collection("cashflow_users").doc(usuarioGoogle.uid).collection("perfiles").doc(pTarget);
             }
             const targetID = claveVinculada.trim() !== "" ? claveVinculada.trim().replace(/[^a-zA-Z0-9_]/g, "_") : usuarioUID;
             if (!targetID) return null;
-            return dbFirestore.collection("cashflow_data").doc(targetID + "_" + perfilActivoStr);
+            return dbFirestore.collection("cashflow_data").doc(targetID + "_" + pTarget);
         }
 
         async function guardarClaveVinculacion(val) {
             vibrate();
             claveVinculada = val.trim();
-            await saveDB('clave_vinculada_mb', claveVinculada);
+            await saveDB('clave_vinculada_mb_' + perfilActivoStr, claveVinculada);
             escucharSincronizacionCloud();
             sincronizarACloud();
         }
 
         // ==========================================
-        // AUTO-EXPORTACIÓN A FIRESTORE
+        // AUTO-EXPORTACIÓN A FIRESTORE (AISLADA POR PERFIL)
         // ==========================================
         function sincronizarACloud() {
-            const docRef = obtenerDocRefCloud();
+            if (cambiandoPerfil) return;
+            const perfilSnapshot = perfilActivoStr;
+            const docRef = obtenerDocRefCloud(perfilSnapshot);
             if (!firebaseActivo || !docRef) return;
             try {
                 actualizarBadgeCloud("☁️ ...", "var(--yellow)");
                 
                 const nowTs = new Date().getTime();
-                saveDB('last_sync_ts_' + perfilActivoStr, nowTs);
+                saveDB('last_sync_ts_' + perfilSnapshot, nowTs);
 
                 const docData = JSON.parse(JSON.stringify({
+                    perfilId: perfilSnapshot,
                     cantidadMax,
                     historial,
                     aplazados,
@@ -938,11 +1041,15 @@
 
                 docRef.set(docData)
                     .then(() => {
-                        actualizarBadgeCloud(usuarioGoogle ? "☁️ Google" : "☁️ Ok", "var(--green)");
+                        if (perfilSnapshot === perfilActivoStr) {
+                            actualizarBadgeCloud(usuarioGoogle ? "☁️ Google" : "☁️ Ok", "var(--green)");
+                        }
                     })
                     .catch((error) => {
                         console.error("Error guardando en Firestore:", error);
-                        actualizarBadgeCloud("☁️ Err", "var(--red)");
+                        if (perfilSnapshot === perfilActivoStr) {
+                            actualizarBadgeCloud("☁️ Err", "var(--red)");
+                        }
                     });
             } catch (err) {
                 actualizarBadgeCloud("☁️ Err", "var(--red)");
@@ -953,45 +1060,52 @@
         // AUTO-IMPORTACIÓN REACTIVA CON ONSNAPSHOT()
         // ==========================================
         function escucharSincronizacionCloud() {
-            const docRef = obtenerDocRefCloud();
+            const perfilEscuchado = perfilActivoStr;
+            const docRef = obtenerDocRefCloud(perfilEscuchado);
             if (!firebaseActivo || !docRef) return;
             
             if (unsubscribeFirestore) {
                 unsubscribeFirestore();
+                unsubscribeFirestore = null;
             }
 
             unsubscribeFirestore = docRef.onSnapshot(async (doc) => {
+                if (cambiandoPerfil || perfilEscuchado !== perfilActivoStr) return;
+
                 if (doc.exists) {
                     const data = doc.data();
-                    const timestampLocal = (await getDB('last_sync_ts_' + perfilActivoStr)) || 0;
+                    if (data.perfilId && data.perfilId !== perfilEscuchado) return;
+
+                    const timestampLocal = (await getDB('last_sync_ts_' + perfilEscuchado)) || 0;
                     const timestampNube = data.ultimaActualizacion || 0;
 
-                    if (timestampNube >= timestampLocal || historial.length === 0) {
-                        cantidadMax = data.cantidadMax ?? cantidadMax;
-                        historial = data.historial ?? historial;
-                        aplazados = data.aplazados ?? aplazados;
-                        historialAplazados = data.historialAplazados ?? historialAplazados;
-                        gastosFijos = data.gastosFijos ?? gastosFijos;
-                        sueldoMensual = data.sueldoMensual ?? sueldoMensual;
-                        ahorroReserva = data.ahorroReserva ?? ahorroReserva;
-                        sobres = data.sobres ?? sobres;
+                    if (timestampNube > timestampLocal || (timestampLocal === 0 && timestampNube > 0)) {
+                        cantidadMax = Number(data.cantidadMax) || 0;
+                        historial = Array.isArray(data.historial) ? data.historial : [];
+                        aplazados = Array.isArray(data.aplazados) ? data.aplazados : [];
+                        historialAplazados = Array.isArray(data.historialAplazados) ? data.historialAplazados : [];
+                        gastosFijos = Array.isArray(data.gastosFijos) ? data.gastosFijos : [];
+                        sueldoMensual = Number(data.sueldoMensual) || 0;
+                        ahorroReserva = Number(data.ahorroReserva) || 0;
+                        sobres = data.sobres ?? { diario: 0, caprichos: 0, gasolina: 0, super: 0 };
 
                         if (data.temaActual && data.temaActual !== temaActual) {
                             temaActual = data.temaActual;
                             aplicarVisualTema(temaActual);
-                            await saveDB('theme_mb_' + perfilActivoStr, temaActual);
+                            await saveDB('theme_mb_' + perfilEscuchado, temaActual);
                         }
 
-                        await saveDB('conf_sueldo_' + perfilActivoStr, cantidadMax);
-                        await saveDB('historial_mb_' + perfilActivoStr, historial);
-                        await saveDB('aplazados_mb_' + perfilActivoStr, aplazados);
-                        await saveDB('historial_aplazados_mb_' + perfilActivoStr, historialAplazados);
-                        await saveDB('gastos_fijos_mb_' + perfilActivoStr, gastosFijos);
-                        await saveDB('sueldo_mensual_mb_' + perfilActivoStr, sueldoMensual);
-                        await saveDB('ahorro_reserva_mb_' + perfilActivoStr, ahorroReserva);
-                        await saveDB('sobres_mb_' + perfilActivoStr, sobres);
-                        await saveDB('last_sync_ts_' + perfilActivoStr, timestampNube);
+                        await saveDB('conf_sueldo_' + perfilEscuchado, cantidadMax);
+                        await saveDB('historial_mb_' + perfilEscuchado, historial);
+                        await saveDB('aplazados_mb_' + perfilEscuchado, aplazados);
+                        await saveDB('historial_aplazados_mb_' + perfilEscuchado, historialAplazados);
+                        await saveDB('gastos_fijos_mb_' + perfilEscuchado, gastosFijos);
+                        await saveDB('sueldo_mensual_mb_' + perfilEscuchado, sueldoMensual);
+                        await saveDB('ahorro_reserva_mb_' + perfilEscuchado, ahorroReserva);
+                        await saveDB('sobres_mb_' + perfilEscuchado, sobres);
+                        await saveDB('last_sync_ts_' + perfilEscuchado, timestampNube);
 
+                        actualizarCamposConfigUI();
                         actualizarBadgeCloud(usuarioGoogle ? "☁️ Google" : "☁️ Ok", "var(--green)");
                         renderApp();
                     }
@@ -1060,7 +1174,7 @@
                 theme_dark: "Oscuro",
                 theme_medium: "Medio",
                 theme_light: "Claro",
-                title_backup: "COPIA DE SEGURIDAD DE TUS DATOS",
+                title_backup: "COPIA DE SEGURIDAD DE ESTE PERFIL",
                 btn_export: "📤 EXPORTAR",
                 btn_import: "📥 IMPORTAR",
                 nav_settings: "AJUSTES",
@@ -1127,7 +1241,7 @@
                 theme_dark: "Dark",
                 theme_medium: "Medium",
                 theme_light: "Light",
-                title_backup: "DATA BACKUP",
+                title_backup: "PROFILE BACKUP",
                 btn_export: "📤 EXPORT",
                 btn_import: "📥 IMPORT",
                 nav_settings: "SETTINGS",
@@ -1194,7 +1308,7 @@
                 theme_dark: "Sombre",
                 theme_medium: "Moyen",
                 theme_light: "Clair",
-                title_backup: "SAUVEGARDE DES DONNÉES",
+                title_backup: "SAUVEGARDE DU PROFIL",
                 btn_export: "📤 EXPORTER",
                 btn_import: "📥 IMPORTER",
                 nav_settings: "REGLAGES",
@@ -1261,7 +1375,7 @@
                 theme_dark: "Scuro",
                 theme_medium: "Medio",
                 theme_light: "Chiaro",
-                title_backup: "BACKUP DEI DATI",
+                title_backup: "BACKUP DEL PROFILO",
                 btn_export: "ESPORTA",
                 btn_import: "IMPORTA",
                 nav_settings: "IMPOSTAZIONI",
@@ -1379,12 +1493,13 @@
             card.classList.toggle('open');
         }
 
-        function toggleModoPrivacidad() {
+        async function toggleModoPrivacidad() {
             vibrate();
             modoOcultoPrivacidad = !modoOcultoPrivacidad;
+            await saveDB('privacidad_mb_' + perfilActivoStr, modoOcultoPrivacidad);
             const btn = document.getElementById('btn-toggle-privacidad');
-            btn.innerText = modoOcultoPrivacidad ? '👁️' : '🙈';
-            actualizarCalculosNomina();
+            if (btn) btn.innerText = modoOcultoPrivacidad ? '👁️' : '🙈';
+            await actualizarCalculosNomina(false);
         }
 
         function seleccionarColor(hex, el) {
@@ -1410,36 +1525,119 @@
             sincronizarACloud();
         }
 
-        async function cambiarPerfilCuenta(nuevoPerfil) {
-            vibrate();
-            perfilActivoStr = nuevoPerfil;
-            await saveDB('perfil_activo_mb', perfilActivoStr);
-            
-            filtroCategoriaHistorial = null;
+        function actualizarCamposConfigUI() {
+            const nombrePerfilTag = nombreEtiquetaPerfil(perfilActivoStr);
+            const lblLimite = document.getElementById('lbl-limite-perfil');
+            if (lblLimite) {
+                lblLimite.innerText = `CANTIDAD LÍMITE ASIGNADA — ${nombrePerfilTag} (€)`;
+            }
 
-            cantidadMax = (await getDB('conf_sueldo_' + perfilActivoStr)) ?? 0;
-            historial = (await getDB('historial_mb_' + perfilActivoStr)) ?? [];
-            aplazados = (await getDB('aplazados_mb_' + perfilActivoStr)) ?? [];
-            historialAplazados = (await getDB('historial_aplazados_mb_' + perfilActivoStr)) ?? [];
-            gastosFijos = (await getDB('gastos_fijos_mb_' + perfilActivoStr)) ?? [];
-            sueldoMensual = (await getDB('sueldo_mensual_mb_' + perfilActivoStr)) ?? 0;
-            ahorroReserva = (await getDB('ahorro_reserva_mb_' + perfilActivoStr)) ?? 0;
-            sobres = (await getDB('sobres_mb_' + perfilActivoStr)) ?? { diario: 0, caprichos: 0, gasolina: 0, super: 0 };
+            const configTitulo = document.getElementById('config-titulo-txt');
+            if (configTitulo) {
+                configTitulo.innerText = `AJUSTES — ${nombrePerfilTag}`;
+            }
 
-            const temaGuardadoPerfil = await getDB('theme_mb_' + perfilActivoStr);
-            temaActual = temaGuardadoPerfil ?? temaPorDefectoPerfil(perfilActivoStr);
+            const nominaTitulo = document.getElementById('nomina-titulo-txt');
+            if (nominaTitulo) {
+                nominaTitulo.innerText = `NÓMINA — ${nombrePerfilTag}`;
+            }
+
+            const aplTitulo = document.getElementById('aplazados-titulo-txt');
+            if (aplTitulo) {
+                aplTitulo.innerText = `PLAZOS — ${nombrePerfilTag}`;
+            }
+
+            const inputSueldo = document.getElementById('input-sueldo');
+            if (inputSueldo) {
+                inputSueldo.value = cantidadMax > 0 ? cantidadMax : "";
+            }
+
+            const sDiario = document.getElementById('sobre-diario');
+            const sCaprichos = document.getElementById('sobre-caprichos');
+            const sGasolina = document.getElementById('sobre-gasolina');
+            const sSuper = document.getElementById('sobre-super');
+
+            if (sDiario) sDiario.value = sobres.diario > 0 ? sobres.diario : "";
+            if (sCaprichos) sCaprichos.value = sobres.caprichos > 0 ? sobres.caprichos : "";
+            if (sGasolina) sGasolina.value = sobres.gasolina > 0 ? sobres.gasolina : "";
+            if (sSuper) sSuper.value = sobres.super > 0 ? sobres.super : "";
+
+            const inputKey = document.getElementById('input-sync-key');
+            if (inputKey) {
+                inputKey.value = claveVinculada || "";
+            }
+
+            const selPerfil = document.getElementById('selector-perfil-activo');
+            if (selPerfil) selPerfil.value = perfilActivoStr;
+        }
+
+        async function cargarEstadoPerfil(perfil) {
+            cantidadMax = Number(await getDB('conf_sueldo_' + perfil)) || 0;
+            historial = (await getDB('historial_mb_' + perfil)) ?? [];
+            aplazados = (await getDB('aplazados_mb_' + perfil)) ?? [];
+            historialAplazados = (await getDB('historial_aplazados_mb_' + perfil)) ?? [];
+            gastosFijos = (await getDB('gastos_fijos_mb_' + perfil)) ?? [];
+            sueldoMensual = Number(await getDB('sueldo_mensual_mb_' + perfil)) || 0;
+            ahorroReserva = Number(await getDB('ahorro_reserva_mb_' + perfil)) || 0;
+            sobres = (await getDB('sobres_mb_' + perfil)) ?? { diario: 0, caprichos: 0, gasolina: 0, super: 0 };
+            claveVinculada = (await getDB('clave_vinculada_mb_' + perfil)) ?? "";
+            const privGuardada = await getDB('privacidad_mb_' + perfil);
+            modoOcultoPrivacidad = privGuardada !== null && privGuardada !== undefined ? Boolean(privGuardada) : true;
+
+            const btnPriv = document.getElementById('btn-toggle-privacidad');
+            if (btnPriv) btnPriv.innerText = modoOcultoPrivacidad ? '👁️' : '🙈';
+
+            const temaGuardadoPerfil = await getDB('theme_mb_' + perfil);
+            temaActual = temaGuardadoPerfil ?? temaPorDefectoPerfil(perfil);
             aplicarVisualTema(temaActual);
 
+            aplazados = aplazados.map(apl => {
+                if(!apl.meses) apl.meses = 6;
+                if(!apl.tipoCobro) apl.tipoCobro = 'inmediato';
+                if(!apl.color) apl.color = '#3498db';
+                if(!apl.entidad) apl.entidad = '';
+                if(!apl.cuotasPagadasFechas) apl.cuotasPagadasFechas = [];
+                return apl;
+            });
+
             if (document.getElementById('nom-sueldo')) {
-                document.getElementById('nom-sueldo').value = sueldoMensual || "";
+                document.getElementById('nom-sueldo').value = sueldoMensual > 0 ? sueldoMensual : "";
             }
             if (document.getElementById('nom-ahorro')) {
-                document.getElementById('nom-ahorro').value = ahorroReserva || "";
+                document.getElementById('nom-ahorro').value = ahorroReserva > 0 ? ahorroReserva : "";
+            }
+            if (document.getElementById('monto')) {
+                document.getElementById('monto').value = "";
+            }
+            if (document.getElementById('fijo-nombre')) document.getElementById('fijo-nombre').value = "";
+            if (document.getElementById('fijo-monto')) document.getElementById('fijo-monto').value = "";
+            if (document.getElementById('fijo-dia')) document.getElementById('fijo-dia').value = "";
+
+            editIndexAplazado = -1;
+            limpiarFormularioAplazado();
+            actualizarCamposConfigUI();
+        }
+
+        async function cambiarPerfilCuenta(nuevoPerfil) {
+            if (nuevoPerfil === perfilActivoStr) return;
+            vibrate();
+            cambiandoPerfil = true;
+
+            if (unsubscribeFirestore) {
+                unsubscribeFirestore();
+                unsubscribeFirestore = null;
             }
 
+            perfilActivoStr = nuevoPerfil;
+            await saveDB('perfil_activo_mb', perfilActivoStr);
+            filtroCategoriaHistorial = null;
+
+            await cargarEstadoPerfil(perfilActivoStr);
             await renderApp();
+
+            cambiandoPerfil = false;
+            mostrarToast(`Cuenta activa: ${perfilActivoStr === 'secundario' ? '👨‍👩‍👧‍👦 Familia' : '👤 Personal'}`);
             escucharSincronizacionCloud();
-            sincronizarACloud();
         }
 
         function toggleDesplegableAplazados() {
@@ -1450,11 +1648,13 @@
 
         async function deshacerUltimoHistorial() {
             if (historial.length === 0) {
-                return alert("No hay ningún gasto para deshacer.");
+                mostrarToast("No hay ningún gasto para deshacer.");
+                return;
             }
             vibrate();
             const ultimo = historial[0];
-            if (confirm(`¿Deshacer el último registro ("${ultimo.concepto}")?`)) {
+            const ok = await appConfirm("Deshacer registro", `¿Deshacer el último registro ("${ultimo.concepto}")?`);
+            if (ok) {
                 await borrarGasto(0);
             }
         }
@@ -1778,12 +1978,15 @@
             return inicioMesActual >= primerCobro;
         }
 
-        async function actualizarCalculosNomina() {
-            sueldoMensual = parseFloat(document.getElementById('nom-sueldo').value) || 0;
-            ahorroReserva = parseFloat(document.getElementById('nom-ahorro').value) || 0;
+        async function actualizarCalculosNomina(desdeInputUsuario = true) {
+            if (desdeInputUsuario) {
+                sueldoMensual = parseFloat(document.getElementById('nom-sueldo').value) || 0;
+                ahorroReserva = parseFloat(document.getElementById('nom-ahorro').value) || 0;
 
-            await saveDB('sueldo_mensual_mb_' + perfilActivoStr, sueldoMensual);
-            await saveDB('ahorro_reserva_mb_' + perfilActivoStr, ahorroReserva);
+                await saveDB('sueldo_mensual_mb_' + perfilActivoStr, sueldoMensual);
+                await saveDB('ahorro_reserva_mb_' + perfilActivoStr, ahorroReserva);
+                sincronizarACloud();
+            }
 
             const groupAhorro = document.getElementById('group-reserva-ahorro');
             if (groupAhorro) {
@@ -1873,7 +2076,8 @@
             const dia = parseInt(document.getElementById('fijo-dia').value);
 
             if (!nombre || isNaN(monto) || monto <= 0 || isNaN(dia) || dia < 1 || dia > 31) {
-                return alert("Completa el nombre, importe y un día válido entre 1 y 31.");
+                mostrarToast("Completa nombre, importe y día (1-31).");
+                return;
             }
 
             vibrate();
@@ -1900,7 +2104,7 @@
         async function renderApp() {
             await verificarCobrosGastosFijos();
             await verificarCobrosAutomaticosAplazados();
-            await actualizarCalculosNomina();
+            await actualizarCalculosNomina(false);
 
             let totalGastado = historial.reduce((sum, h) => sum + (h.monto > 0 ? h.monto : 0), 0);
 
@@ -1914,7 +2118,7 @@
             if (esSecundario) {
                 panel.style.borderBottomColor = "var(--accent-sec)";
                 if (appNameEl) {
-                    appNameEl.innerText = "CashFlowApp_v 5.0.0 | 💼 CASA / TRABAJO";
+                    appNameEl.innerText = "CashFlowApp_v 5.0.0 | 👨‍👩‍👧‍👦 FAMILIA";
                     appNameEl.style.color = "var(--accent-sec)";
                 }
             } else {
@@ -2017,6 +2221,7 @@
             const tbody = document.querySelector('#lista-gastos tbody');
             tbody.innerHTML = "";
             const tituloEl = document.getElementById('historial-titulo-txt');
+            const nombrePerfilTag = nombreEtiquetaPerfil(perfilActivoStr);
             
             const lang = getLang();
             const dict = i18nDict[lang] || i18nDict['es'];
@@ -2024,21 +2229,24 @@
             let listaMostrar = historial;
             if (filtroCategoriaHistorial) {
                 listaMostrar = historial.filter(h => h.categoria === filtroCategoriaHistorial.key);
-                if (tituloEl) tituloEl.innerText = `FILTRADO: ${filtroCategoriaHistorial.nombre.toUpperCase()}`;
+                if (tituloEl) tituloEl.innerText = `${nombrePerfilTag}: ${filtroCategoriaHistorial.nombre.toUpperCase()}`;
             } else {
-                if (tituloEl) tituloEl.innerText = dict.title_history;
+                if (tituloEl) tituloEl.innerText = `${dict.title_history} (${nombrePerfilTag})`;
             }
 
             if (listaMostrar.length === 0) {
                 const fila = tbody.insertRow();
-                fila.innerHTML = `<td colspan="2" style="text-align:center; color:var(--subtext); padding: 20px;">Sin gastos en esta categoría.</td>`;
+                fila.innerHTML = `<td colspan="2" style="text-align:center; color:var(--subtext); padding: 20px;">Sin gastos registrados.</td>`;
                 return;
             }
 
             listaMostrar.forEach((item) => {
                 const indexReal = historial.indexOf(item);
                 const fila = tbody.insertRow();
-                fila.onclick = () => { if(confirm(`¿Borrar "${item.concepto}"?`)) borrarGasto(indexReal); };
+                fila.onclick = async () => {
+                    const ok = await appConfirm("Borrar gasto", `¿Borrar "${item.concepto}"?`);
+                    if (ok) borrarGasto(indexReal);
+                };
                 const esIngreso = item.monto < 0;
                 const displayMonto = esIngreso ? `+${Math.abs(item.monto).toFixed(2)}` : `-${item.monto.toFixed(2)}`;
                 fila.innerHTML = `
@@ -2109,7 +2317,7 @@
                         <div class="progress-bar-fill" style="width: ${pct}%; background: ${esFinalizado ? 'var(--green)' : colorCard};"></div>
                     </div>
                     <div style="margin-top: 10px; display: flex; gap: 4px;">
-                        ${!esFinalizado ? `<button class="btn-card-action" onclick="opcionesAplazado(${index})">💳 Opciones / Pagar</button>` : ''}
+                        ${!esFinalizado ? `<button class="btn-card-action" onclick="opcionesAplazado(${index})">💳 Pagar 1 cuota</button>` : ''}
                         ${!esFinalizado ? `<button class="btn-card-action btn-card-edit" onclick="cargarParaEdicion(${index})">✏️ Editar</button>` : ''}
                         <button class="btn-card-action btn-card-delete" onclick="eliminarAplazadoDefinitivo(${index})">🗑️ Archivar/Eliminar</button>
                     </div>
@@ -2140,7 +2348,8 @@
         async function eliminarAplazadoDefinitivo(index) {
             vibrate();
             const item = aplazados[index];
-            if (confirm(`¿Eliminar definitivamente el registro de "${item.producto}"?`)) {
+            const ok = await appConfirm("Eliminar registro", `¿Eliminar definitivamente el registro de "${item.producto}"?`);
+            if (ok) {
                 aplazados.splice(index, 1);
                 await guardarYRefrescar();
             }
@@ -2154,6 +2363,10 @@
             if (lang === 'en') {
                 document.getElementById('tut-title').innerText = "❓ USER GUIDE & HELP";
                 cont.innerHTML = `
+                    <div class="tutorial-card">
+                        <h3>👤 Two Independent Apps in One</h3>
+                        <p>Personal and Family accounts are completely isolated. Each keeps its own budget limit, envelopes, payroll, installments, history, and screen theme.</p>
+                    </div>
                     <div class="tutorial-card">
                         <h3>🛡️ Auto-Recovery with Google</h3>
                         <p>Connect your Google account in Settings. If you change phones or clear browser cache, signing back in with Google automatically restores both profiles.</p>
@@ -2179,6 +2392,10 @@
                 document.getElementById('tut-title').innerText = "❓ GUIDE ET AIDE";
                 cont.innerHTML = `
                     <div class="tutorial-card">
+                        <h3>👤 Deux Applications Indépendantes en Une</h3>
+                        <p>Les profils Personnel et Famille sont totalement séparés. Chacun conserve ses propres limites, enveloppes, salaire, mensualités, historique et thème.</p>
+                    </div>
+                    <div class="tutorial-card">
                         <h3>🛡️ Récupération Automatique Google</h3>
                         <p>Connectez votre compte Google dans les Réglages. Si vous changez de téléphone ou effacez le cache, vos deux profils sont restaurés automatiquement.</p>
                     </div>
@@ -2203,6 +2420,10 @@
                 document.getElementById('tut-title').innerText = "❓ GUIDA E AIUTO";
                 cont.innerHTML = `
                     <div class="tutorial-card">
+                        <h3>👤 Due App Indipendenti in Una</h3>
+                        <p>Gli account Personale e Famiglia sono completamente isolati. Ognuno mantiene limiti, buste, stipendio, rate, cronologia e tema separati.</p>
+                    </div>
+                    <div class="tutorial-card">
                         <h3>🛡️ Recupero Automatico Google</h3>
                         <p>Collega il tuo account Google nelle Impostazioni. Se cambi telefono o cancelli la cache, entrambi i profili verranno ripristinati automaticamente.</p>
                     </div>
@@ -2226,6 +2447,10 @@
             } else {
                 document.getElementById('tut-title').innerText = "❓ GUÍA DE USO Y AYUDA";
                 cont.innerHTML = `
+                    <div class="tutorial-card">
+                        <h3>👤 Dos Aplicaciones Independientes en Una</h3>
+                        <p>Tu perfil <b>Personal</b> y el perfil <b>Familia</b> funcionan por separado sin mezclarse nunca. Cada uno guarda sus propios límites, sobres, nómina, plazos, historial y color de tema.</p>
+                    </div>
                     <div class="tutorial-card">
                         <h3>🛡️ Autorrecuperación con Cuenta de Google</h3>
                         <p>Pulsa <b>Conectar con Google</b> en Ajustes. Si cambias de móvil o borras la caché del navegador, al volver a abrir la app con tu cuenta se recuperarán automáticamente ambos perfiles sin teclear claves.</p>
@@ -2253,15 +2478,15 @@
         }
 
         function limpiarFormularioAplazado() {
-            document.getElementById('apl-lugar').value = "";
-            document.getElementById('apl-producto').value = "";
-            document.getElementById('apl-entidad').value = "";
-            document.getElementById('apl-total').value = "";
-            document.getElementById('apl-meses-num').value = "6";
-            document.getElementById('apl-cuota').value = "";
-            document.getElementById('apl-inicio').value = "";
-            document.getElementById('apl-fin').value = "";
-            document.getElementById('apl-tipo-cobro').value = "inmediato";
+            if (document.getElementById('apl-lugar')) document.getElementById('apl-lugar').value = "";
+            if (document.getElementById('apl-producto')) document.getElementById('apl-producto').value = "";
+            if (document.getElementById('apl-entidad')) document.getElementById('apl-entidad').value = "";
+            if (document.getElementById('apl-total')) document.getElementById('apl-total').value = "";
+            if (document.getElementById('apl-meses-num')) document.getElementById('apl-meses-num').value = "6";
+            if (document.getElementById('apl-cuota')) document.getElementById('apl-cuota').value = "";
+            if (document.getElementById('apl-inicio')) document.getElementById('apl-inicio').value = "";
+            if (document.getElementById('apl-fin')) document.getElementById('apl-fin').value = "";
+            if (document.getElementById('apl-tipo-cobro')) document.getElementById('apl-tipo-cobro').value = "inmediato";
             colorSeleccionadoApl = '#3498db';
             document.querySelectorAll('.color-dot').forEach((d, i) => {
                 if(i === 0) d.classList.add('selected');
@@ -2312,7 +2537,8 @@
             const tipoCobro = document.getElementById('apl-tipo-cobro').value;
 
             if (!lugar || !producto || isNaN(total) || isNaN(cuota) || total <= 0 || cuota <= 0 || !inicio) {
-                return alert("Por favor completa lugar, producto, total, fechas o cuota correctamente.");
+                mostrarToast("Completa lugar, producto, total y fecha de inicio.");
+                return;
             }
 
             vibrate();
@@ -2345,7 +2571,7 @@
         async function opcionesAplazado(index) {
             vibrate();
             const item = aplazados[index];
-            const accion = confirm(`¿Ajustar la compra "${item.producto}"?\n\n[Aceptar] = Añadir 1 cuota pagada manualmente\n[Cancelar] = Ver opción de eliminar`);
+            const accion = await appConfirm("Registrar pago de cuota", `¿Marcar 1 cuota pagada manualmente para "${item.producto}"?`);
             
             if (accion) {
                 item.cuotasPagadas = (item.cuotasPagadas || 0) + 1;
@@ -2362,12 +2588,9 @@
                     fecha: hoy.toISOString().split('T')[0] + ' (Manual)',
                     timestamp: new Date().getTime()
                 });
-            } else {
-                if (confirm(`¿Quieres ELIMINAR definitivamente el registro de "${item.producto}"?`)) {
-                    aplazados.splice(index, 1);
-                }
+                await guardarYRefrescar();
+                mostrarToast("✅ Cuota pagada registrada");
             }
-            await guardarYRefrescar();
         }
 
         async function addGasto(concepto, categoriaKey = 'varios') {
@@ -2396,9 +2619,9 @@
                 return;
             }
 
-            let conceptoPersonalizado = prompt("Introduce el concepto de este gasto:");
+            let conceptoPersonalizado = await appPrompt("Gasto Manual", "Introduce el concepto de este gasto:", "Ej: Farmacia, Regalo...");
             if (conceptoPersonalizado === null) return; 
-            if (conceptoPersonalizado.trim() === "") conceptoPersonalizado = "📝 Gasto Manual";
+            if (conceptoPersonalizado.trim() === "") conceptoPersonalizado = "Gasto Manual";
 
             vibrate();
             destelloBoton(btnEl);
@@ -2416,15 +2639,22 @@
 
         async function iniciarNuevoMes() {
             const s = parseFloat(document.getElementById('input-sueldo').value) || 0;
-            if (s <= 0) return alert("Por favor, introduce una cantidad límite válida.");
+            if (s <= 0) {
+                mostrarToast("Introduce una cantidad límite válida.");
+                return;
+            }
             
-            if(confirm(`¿Reiniciar contador acumulado y fijar límite en ${s}€?`)) {
+            const nombrePerfilTag = perfilActivoStr === 'secundario' ? '👨‍👩‍👧‍👦 Familia' : '👤 Personal';
+            const ok = await appConfirm(`Reiniciar ${nombrePerfilTag}`, `¿Reiniciar contador acumulado y fijar el límite de ${nombrePerfilTag} en ${s.toFixed(2)} €?`);
+            if (ok) {
                 vibrate();
                 cantidadMax = s;
                 historial = [];
                 
-                await saveDB('conf_sueldo_' + perfilActivoStr, s);
+                await saveDB('conf_sueldo_' + perfilActivoStr, cantidadMax);
+                actualizarCamposConfigUI();
                 await guardarYRefrescar();
+                mostrarToast(`✅ Límite de ${nombrePerfilTag} fijado en ${s.toFixed(2)} €`);
                 cerrarPantallas();
             }
         }
@@ -2433,6 +2663,7 @@
             vibrate();
             const hoy = new Date();
             const fechaActual = hoy.toISOString().split('T')[0];
+            const etiquetaArchivo = perfilActivoStr === 'secundario' ? 'familia' : 'personal';
             const data = { 
                 version: "5.0.0",
                 fechaExportacion: fechaActual,
@@ -2454,7 +2685,7 @@
             
             const downloadLink = document.createElement('a');
             downloadLink.href = url;
-            downloadLink.download = `backup_cashflowapp_${fechaActual}.json`;
+            downloadLink.download = `backup_cashflowapp_${etiquetaArchivo}_${fechaActual}.json`;
             document.body.appendChild(downloadLink);
             downloadLink.click();
             document.body.removeChild(downloadLink);
@@ -2471,21 +2702,22 @@
                 try {
                     const parsed = JSON.parse(e.target.result);
                     if (parsed.historial && parsed.aplazados) {
-                        cantidadMax = parsed.cantidadMax || 0;
+                        cantidadMax = Number(parsed.cantidadMax) || 0;
                         historial = parsed.historial;
                         aplazados = parsed.aplazados;
                         historialAplazados = parsed.historialAplazados || [];
                         gastosFijos = parsed.gastosFijos || [];
-                        sueldoMensual = parsed.sueldoMensual || 0;
-                        ahorroReserva = parsed.ahorroReserva || 0;
+                        sueldoMensual = Number(parsed.sueldoMensual) || 0;
+                        ahorroReserva = Number(parsed.ahorroReserva) || 0;
                         sobres = parsed.sobres || { diario: 0, caprichos: 0, gasolina: 0, super: 0 };
                         claveVinculada = parsed.claveVinculada || "";
 
                         if (parsed.temaActual) {
                             temaActual = parsed.temaActual;
-                            await cambiarTema(temaActual);
+                            aplicarVisualTema(temaActual);
+                            await saveDB('theme_mb_' + perfilActivoStr, temaActual);
                         }
-                        await saveDB('clave_vinculada_mb', claveVinculada);
+                        await saveDB('clave_vinculada_mb_' + perfilActivoStr, claveVinculada);
                         await saveDB('conf_sueldo_' + perfilActivoStr, cantidadMax);
                         await saveDB('sobres_mb_' + perfilActivoStr, sobres);
                         await saveDB('sueldo_mensual_mb_' + perfilActivoStr, sueldoMensual);
@@ -2498,14 +2730,15 @@
                             document.getElementById('nom-ahorro').value = ahorroReserva || "";
                         }
 
+                        actualizarCamposConfigUI();
                         await guardarYRefrescar();
-                        alert("¡Copia de seguridad restaurada correctamente!");
+                        mostrarToast(`✅ Backup restaurado en ${nombreEtiquetaPerfil(perfilActivoStr)}`);
                         cerrarPantallas();
                     } else {
-                        alert("El archivo no contiene datos válidos de CashFlowApp.");
+                        mostrarToast("Archivo no válido.");
                     }
                 } catch(err) {
-                    alert("Error al leer el archivo de copia de seguridad.");
+                    mostrarToast("Error al leer el archivo.");
                 }
             };
             reader.readAsText(file);
@@ -2532,28 +2765,26 @@
         }
         function abrirNomina() { 
             vibrate(); 
-            document.getElementById('nom-sueldo').value = sueldoMensual || "";
-            document.getElementById('nom-ahorro').value = ahorroReserva || "";
-            actualizarCalculosNomina();
+            document.getElementById('nom-sueldo').value = sueldoMensual > 0 ? sueldoMensual : "";
+            document.getElementById('nom-ahorro').value = ahorroReserva > 0 ? ahorroReserva : "";
+            actualizarCamposConfigUI();
+            actualizarCalculosNomina(false);
             document.getElementById('pantalla-nomina').classList.add('active'); 
         }
         function abrirAplazados() { 
             vibrate(); 
+            actualizarCamposConfigUI();
             cambiarTabAplazados('lista');
             document.getElementById('pantalla-aplazados').classList.add('active'); 
         }
         async function abrirConfig() { 
             vibrate();
+            document.getElementById('card-cafe').classList.remove('open');
             document.getElementById('pantalla-config').classList.add('active'); 
-            const savedSueldo = await getDB('conf_sueldo_' + perfilActivoStr);
-            document.getElementById('input-sueldo').value = savedSueldo || "";
-            document.getElementById('selector-perfil-activo').value = perfilActivoStr;
-            document.getElementById('input-sync-key').value = claveVinculada || "";
-            
-            document.getElementById('sobre-diario').value = sobres.diario || "";
-            document.getElementById('sobre-caprichos').value = sobres.caprichos || "";
-            document.getElementById('sobre-gasolina').value = sobres.gasolina || "";
-            document.getElementById('sobre-super').value = sobres.super || "";
+            cantidadMax = Number(await getDB('conf_sueldo_' + perfilActivoStr)) || 0;
+            sobres = (await getDB('sobres_mb_' + perfilActivoStr)) ?? { diario: 0, caprichos: 0, gasolina: 0, super: 0 };
+            claveVinculada = (await getDB('clave_vinculada_mb_' + perfilActivoStr)) ?? "";
+            actualizarCamposConfigUI();
             actualizarUIGoogleAuth(usuarioGoogle);
         }
         function cerrarPantallas() { 
@@ -2583,36 +2814,7 @@
                 await initDB();
 
                 perfilActivoStr = (await getDB('perfil_activo_mb')) ?? 'principal';
-                claveVinculada = (await getDB('clave_vinculada_mb')) ?? '';
-
-                cantidadMax = (await getDB('conf_sueldo_' + perfilActivoStr)) ?? 0;
-                historial = (await getDB('historial_mb_' + perfilActivoStr)) ?? [];
-                aplazados = (await getDB('aplazados_mb_' + perfilActivoStr)) ?? [];
-                historialAplazados = (await getDB('historial_aplazados_mb_' + perfilActivoStr)) ?? [];
-                gastosFijos = (await getDB('gastos_fijos_mb_' + perfilActivoStr)) ?? [];
-                sueldoMensual = (await getDB('sueldo_mensual_mb_' + perfilActivoStr)) ?? 0;
-                ahorroReserva = (await getDB('ahorro_reserva_mb_' + perfilActivoStr)) ?? 0;
-                sobres = (await getDB('sobres_mb_' + perfilActivoStr)) ?? { diario: 0, caprichos: 0, gasolina: 0, super: 0 };
-                
-                const temaGuardadoPerfil = await getDB('theme_mb_' + perfilActivoStr);
-                temaActual = temaGuardadoPerfil ?? temaPorDefectoPerfil(perfilActivoStr);
-                aplicarVisualTema(temaActual);
-
-                if (document.getElementById('nom-sueldo')) {
-                    document.getElementById('nom-sueldo').value = sueldoMensual || "";
-                }
-                if (document.getElementById('nom-ahorro')) {
-                    document.getElementById('nom-ahorro').value = ahorroReserva || "";
-                }
-
-                aplazados = aplazados.map(apl => {
-                    if(!apl.meses) apl.meses = 6;
-                    if(!apl.tipoCobro) apl.tipoCobro = 'inmediato';
-                    if(!apl.color) apl.color = '#3498db';
-                    if(!apl.entidad) apl.entidad = '';
-                    if(!apl.cuotasPagadasFechas) apl.cuotasPagadasFechas = [];
-                    return apl;
-                });
+                await cargarEstadoPerfil(perfilActivoStr);
 
                 await renderApp();
                 await verificarModalBienvenida();
